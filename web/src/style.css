@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3eee2;
+  --color-paper-2: #fbf8f0;
+  --color-ink: #1c1a15;
+  --color-ink-soft: #4b463b;
+  --color-ink-mute: #6b6455;
+  --color-line: #d8d0be;
+  --color-line-soft: #e7e1d3;
+  --color-forest: #1f5a3d;
+  --color-forest-deep: #16422d;
+  --color-forest-tint: #e2ead9;
+  --color-moss: #8fc7a8;
+  --color-terminal: #171814;
+  --color-terminal-2: #22231d;
+  --color-terminal-line: #33352c;
+  --color-terminal-ink: #ece8da;
+  --color-terminal-mute: #8f9182;
+  --color-rust: #a23b22;
+  --color-rust-tint: #f7e2da;
+  --color-amber: #8a5a12;
+  --color-amber-tint: #f7ead2;
+
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 32rem at 12% -8%, rgba(31, 90, 61, 0.07), transparent 60%),
+      radial-gradient(48rem 26rem at 100% 0%, rgba(138, 90, 18, 0.06), transparent 55%);
+    background-repeat: no-repeat;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-paper-2);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  textarea,
+  input,
+  select,
+  button,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-forest;
+  }
+
+  .result-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .field-input {
+    @apply block min-h-11 w-full rounded-lg border border-line bg-paper px-3 py-2 text-base text-ink placeholder:text-ink-mute transition-colors focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest sm:text-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-forest bg-forest px-5 text-sm font-medium text-paper transition-colors hover:border-forest-deep hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-forest/50 hover:text-forest sm:min-h-9;
+  }
+
+  .example-chip {
+    @apply inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-3 font-mono text-xs text-ink-soft transition-colors hover:border-forest/50 hover:text-forest active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line disabled:hover:text-ink-soft sm:min-h-8;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:text-paper;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 2px solid rgba(243, 238, 226, 0.3);
+  border-top-color: #f3eee2;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.faq-item summary .faq-plus {
+  transition: transform 0.15s ease;
+}
+
+.faq-item[open] summary .faq-plus {
+  transform: rotate(45deg);
+}

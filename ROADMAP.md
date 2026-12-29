@@ -73,6 +73,26 @@ ke API, dan hasilnya tetap tepat.
 pada set contoh. *(85 passed + 1 live test lulus dengan `RUN_LIVE_TESTS=1`;
 tanpa flag itu live test di-skip.)*
 
+## Fase 6 — Versi web
+
+- [x] Backend web `src/err_translate/web.py`: validasi, sensor ulang, rate limit
+  best-effort per IP (8/menit) + harian (120/hari), adapter HTTP, tanpa
+  menyimpan/mencatat isi error.
+- [x] Serverless function Vercel `api/translate.py` + `vercel.json` +
+  `.vercelignore`.
+- [x] Frontend `web/`: Vite + Tailwind v4 + vanilla JS, UI Bahasa Indonesia,
+  responsif, CSP ketat (tanpa inline script/style, tanpa CDN), font
+  self-hosted, contoh siap pakai, salin/unduh Markdown, Ctrl+Enter, error
+  inline + fokus terkelola, `prefers-reduced-motion`.
+- [x] Server lokal `scripts/web_server.py` (static `web/dist` + API satu port).
+- [x] Test mock web (`tests/test_web.py`, 33 kasus): total 118 passed + 1 live
+  test di-skip tanpa `RUN_LIVE_TESTS=1`.
+- [x] Live smoke lokal dan produksi Vercel; `.env` mengembalikan 404 di
+  produksi; header CSP/keamanan terpasang.
+- [x] Deploy produksi: <https://error-translator-eight.vercel.app>
+  (`GEMINI_API_KEY` disimpan sebagai environment variable Vercel, bukan di
+  browser/repo).
+
 ## Push-ready ke GitHub (wajib sebelum push)
 
 - [x] `.gitignore` mencakup `.env`, `.venv/`, `out/`, `__pycache__/`, `*.log`.

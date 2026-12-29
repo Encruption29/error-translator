@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tempel pesan error, traceback, atau log build dan dapatkan penjelasan serta langkah perbaikan dalam Bahasa Indonesia. Gratis, tanpa install."
+    />
+    <meta name="theme-color" content="#f3eee2" />
+    <title>Error Translator — pahami error tanpa panik</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#editor">Lewati ke form error</a>
+
+    <header class="border-b border-line/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <a
+          href="#top"
+          class="flex min-h-11 items-center gap-2.5 rounded-md"
+          aria-label="Error Translator — kembali ke atas"
+        >
+          <span
+            class="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-paper"
+            aria-hidden="true">!</span
+          >
+          <span class="font-serif text-lg font-semibold tracking-tight text-ink">Error Translator</span>
+        </a>
+        <nav aria-label="Navigasi utama" class="flex items-center gap-1 sm:gap-3">
+          <a
+            href="#cara-kerja"
+            class="hidden min-h-11 items-center rounded-md px-2 text-sm text-ink-soft transition-colors hover:text-forest sm:inline-flex"
+            >Cara kerja</a
+          >
+          <a
+            href="#faq"
+            class="hidden min-h-11 items-center rounded-md px-2 text-sm text-ink-soft transition-colors hover:text-forest sm:inline-flex"
+            >FAQ</a
+          >
+          <a
+            href="https://github.com/Encruption29/error-translator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-ink transition-colors hover:text-forest"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              class="size-4"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+            <span>GitHub</span>
+            <span class="sr-only">(membuka tab baru)</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="relative overflow-hidden">
+        <div class="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-20">
+          <p class="eyebrow flex items-center gap-2.5">
+            <span class="inline-block h-px w-8 bg-forest" aria-hidden="true"></span>
+            Alat bantu debug · gratis · tanpa install
+          </p>
+          <div class="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12">
+            <h1
+              class="font-serif text-[2.75rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-7xl"
+            >
+              Error yang bikin pusing, <em class="italic text-forest">diterjemahkan</em> jadi langkah.
+            </h1>
+            <p class="max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
+              Tempel traceback, log terminal, atau output build yang gagal. Dalam hitungan detik
+              kamu dapat ringkasan, penyebab, dan langkah perbaikan — dalam Bahasa Indonesia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="editor" class="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20" aria-label="Alat terjemahan error">
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+          <form
+            id="translate-form"
+            novalidate
+            class="rounded-xl border border-line bg-paper-2 p-4 shadow-[0_1px_0_rgba(28,26,21,0.04)] sm:p-6"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="eyebrow">Langkah 1</p>
+                <h2 class="mt-2 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                  Tempel error kamu
+                </h2>
+              </div>
+              <button
+                type="button"
+                id="clear-button"
+                class="inline-flex min-h-11 items-center rounded-md px-2 font-mono text-xs text-ink-mute transition-colors hover:text-forest disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-ink-mute sm:min-h-8"
+              >
+                Hapus
+              </button>
+            </div>
+
+            <div
+              id="form-error"
+              role="alert"
+              tabindex="-1"
+              hidden
+              class="mt-4 rounded-lg border border-rust/30 bg-rust-tint px-4 py-3 text-sm text-rust"
+            >
+              <p class="font-semibold">Ada yang perlu dicek.</p>
+              <p id="form-error-text" class="mt-0.5"></p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="mr-1 font-mono text-[11px] uppercase tracking-wider text-ink-mute">Coba contoh</span>
+              <button type="button" class="example-chip" data-example="python">Python</button>
+              <button type="button" class="example-chip" data-example="node">Node.js</button>
+              <button type="button" class="example-chip" data-example="git">Git</button>
+              <button type="button" class="example-chip" data-example="docker">Docker</button>
+            </div>
+
+            <div class="mt-3 flex items-baseline justify-between gap-3">
+              <label for="error_text" class="text-sm font-medium text-ink">Pesan error</label>
+              <span id="char-count" class="font-mono text-xs tabular-nums text-ink-mute">0 / 20.000</span>
+            </div>
+
+            <div
+              id="terminal-shell"
+              class="mt-2 overflow-hidden rounded-lg border border-terminal-line bg-terminal transition-colors focus-within:border-moss"
+            >
+              <div
+                class="flex items-center justify-between gap-2 border-b border-terminal-line bg-terminal-2 px-3 py-2"
+              >
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="size-2 rounded-full bg-rust/80"></span>
+                  <span class="size-2 rounded-full bg-amber/80"></span>
+                  <span class="size-2 rounded-full bg-forest/70"></span>
+                </div>
+                <span class="font-mono text-[11px] tracking-wide text-terminal-mute">stderr</span>
+              </div>
+              <textarea
+                id="error_text"
+                name="error_text"
+                rows="9"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                aria-describedby="error_text_hint error_text_error"
+                placeholder="Traceback (most recent call last):&#10;  File &quot;app.py&quot;, line 3, in &lt;module&gt;&#10;    import requests&#10;ModuleNotFoundError: No module named 'requests'"
+                class="block w-full resize-y bg-transparent px-4 py-3 font-mono text-base leading-relaxed text-terminal-ink placeholder:text-terminal-mute focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-moss sm:text-[13px] sm:leading-6"
+              ></textarea>
+            </div>
+            <p id="error_text_hint" class="mt-2 text-xs leading-relaxed text-ink-mute">
+              Tempel traceback, log terminal, atau output build. Maksimal 20.000 karakter.
+            </p>
+            <p id="error_text_error" class="mt-1.5 text-sm text-rust" hidden></p>
+
+            <div class="mt-4">
+              <label for="command" class="field-label">
+                Perintah yang dijalankan <span class="font-normal text-ink-mute">(opsional)</span>
+              </label>
+              <input
+                id="command"
+                name="command"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="npm run build"
+                class="field-input font-mono"
+              />
+            </div>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="lang" class="field-label">Bahasa penjelasan</label>
+                <select id="lang" name="lang" class="field-input">
+                  <option value="id" selected>Bahasa Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div>
+                <label for="model" class="field-label">Mode</label>
+                <select id="model" name="model" class="field-input">
+                  <option value="gemini-3.5-flash-lite" selected>Cepat — Flash Lite</option>
+                  <option value="gemini-3.8-flash">Lebih teliti — Flash</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="mt-4 flex items-start gap-2 text-xs leading-relaxed text-ink-mute">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                class="mt-0.5 size-4 shrink-0 text-forest"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="4" y="9" width="12" height="8" rx="2" />
+                <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+              </svg>
+              <span>
+                Token, password, API key, dan path home disensor otomatis sebelum dikirim ke Gemini.
+                Tetap jangan menempel data pribadi atau rahasia.
+              </span>
+            </p>
+
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" id="submit-button" class="btn-primary w-full sm:w-auto">
+                <span id="submit-spinner" class="spinner" hidden aria-hidden="true"></span>
+                <span>Terjemahkan error</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  class="size-4"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="hidden font-mono text-[11px] text-ink-mute sm:inline-flex sm:items-center sm:gap-1.5">
+                <kbd class="rounded border border-line bg-paper px-1.5 py-0.5">Ctrl</kbd>
+                <span aria-hidden="true">+</span>
+                <kbd class="rounded border border-line bg-paper px-1.5 py-0.5">Enter</kbd>
+              </span>
+            </div>
+          </form>
+
+          <section
+            id="result-panel"
+            aria-label="Hasil terjemahan"
+            class="min-h-[28rem] rounded-xl border border-line bg-paper-2 p-4 shadow-[0_1px_0_rgba(28,26,21,0.04)] sm:p-6"
+          >
+            <div id="result-empty">
+              <p class="eyebrow text-ink-mute">Hasil</p>
+              <h2 class="mt-3 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                Dari pesan error jadi rencana perbaikan.
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                Setiap hasil punya tiga bagian yang sama, jadi gampang dipindai saat kamu sedang
+                buru-buru.
+              </p>
+              <ol class="mt-6 divide-y divide-line-soft border-y border-line-soft">
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-forest">01</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Apa artinya</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Ringkasan singkat dalam bahasa manusia — tanpa istilah yang bikin tambah bingung.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-forest">02</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Kenapa terjadi</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Akar masalah yang paling mungkin, jujur termasuk ketidakpastiannya.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-forest">03</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Cara memperbaiki</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Langkah konkret dan contoh perbaikan yang bisa langsung disalin.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <p class="mt-5 font-mono text-[11px] leading-relaxed text-ink-mute">
+                Hasil muncul di sini setelah kamu menekan “Terjemahkan error”.
+              </p>
+            </div>
+
+            <div id="result-loading" hidden role="status">
+              <p class="eyebrow">Sedang diproses</p>
+              <h2 class="mt-3 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                Membaca error dan menyusun langkah…
+              </h2>
+              <p class="mt-2 text-sm text-ink-soft">Biasanya selesai dalam beberapa detik.</p>
+              <div class="mt-6 space-y-4" aria-hidden="true">
+                <div class="h-3 w-24 animate-pulse rounded bg-line motion-reduce:animate-none"></div>
+                <div class="h-5 w-4/5 animate-pulse rounded bg-line/80 motion-reduce:animate-none"></div>
+                <div class="h-3 w-full animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                <div class="h-3 w-11/12 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                <div class="mt-6 h-3 w-28 animate-pulse rounded bg-line motion-reduce:animate-none"></div>
+                <div class="h-3 w-full animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                <div class="h-3 w-10/12 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+              </div>
+            </div>
+
+            <div id="result-content" hidden>
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
+                <div>
+                  <p class="eyebrow">Selesai</p>
+                  <h2
+                    id="result-heading"
+                    tabindex="-1"
+                    class="mt-2 font-serif text-2xl tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2 sm:text-[1.75rem]"
+                  >
+                    Terjemahan error
+                  </h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="copy-all" class="btn-secondary">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      class="size-3.5"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                      <path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+                    </svg>
+                    <span>Salin semua</span>
+                  </button>
+                  <button type="button" id="download-md" class="btn-secondary">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      class="size-3.5"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Unduh .md</span>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="result-meta"
+                class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-line-soft bg-paper px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-mute"
+                hidden
+              >
+                <span
+                  class="inline-block size-1.5 rounded-full bg-forest"
+                  aria-hidden="true"
+                ></span>
+                <span id="result-meta-text"></span>
+              </div>
+
+              <article id="result-article" lang="id" class="mt-6 space-y-6">
+                <section>
+                  <h3 class="result-label">Ringkasan</h3>
+                  <p id="result-summary" class="mt-2 font-serif text-xl leading-snug text-ink sm:text-[1.35rem]"></p>
+                </section>
+                <section>
+                  <h3 class="result-label">Penyebab</h3>
+                  <p id="result-cause" class="mt-2 text-[15px] leading-relaxed text-ink-soft"></p>
+                </section>
+                <section>
+                  <h3 class="result-label">Cara memperbaiki</h3>
+                  <ol id="result-steps" class="mt-3 space-y-3"></ol>
+                </section>
+                <section id="result-example-section">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="result-label">Contoh perbaikan</h3>
+                    <button type="button" id="copy-example" class="btn-secondary">
+                      <span>Salin</span>
+                    </button>
+                  </div>
+                  <pre
+                    class="mt-2 overflow-x-auto rounded-lg bg-terminal p-4 font-mono text-[13px] leading-relaxed text-terminal-ink"
+                  ><code id="result-example"></code></pre>
+                </section>
+              </article>
+
+              <p id="result-status" class="mt-4 font-mono text-xs text-forest" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="result-error" hidden>
+              <p class="eyebrow text-rust">Belum berhasil</p>
+              <h2
+                id="result-error-title"
+                tabindex="-1"
+                class="mt-3 font-serif text-2xl tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-paper-2 sm:text-[1.75rem]"
+              >
+                Permintaan belum bisa diproses.
+              </h2>
+              <p id="result-error-message" class="mt-3 max-w-md text-sm leading-relaxed text-ink-soft"></p>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-mute">
+                Error kamu masih ada di form, jadi kamu tidak perlu menempel ulang.
+              </p>
+              <button type="button" id="retry-button" class="btn-secondary mt-5">
+                <span>Coba lagi</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="cara-kerja" class="border-t border-line bg-paper-2/70">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Cara kerja</p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              Tiga langkah, tanpa drama.
+            </h2>
+          </div>
+          <ol class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
+            <li class="border-t border-ink/20 pt-5">
+              <span class="font-mono text-xs text-forest">01</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Tempel &amp; beri konteks</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Masukkan pesan error, plus perintah yang kamu jalankan kalau ada. Contoh siap pakai
+                tersedia untuk Python, Node.js, Git, dan Docker.
+              </p>
+            </li>
+            <li class="border-t border-ink/20 pt-5">
+              <span class="font-mono text-xs text-forest">02</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Disensor sebelum dikirim</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Token, password, header Authorization, API key, dan path home disamarkan lebih dulu.
+                Log yang sangat panjang dipotong ke bagian yang relevan.
+              </p>
+            </li>
+            <li class="border-t border-ink/20 pt-5">
+              <span class="font-mono text-xs text-forest">03</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Dijelaskan &amp; diperbaiki</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Gemini menyusun ringkasan, penyebab, langkah perbaikan, dan contoh yang bisa
+                disalin atau diunduh sebagai Markdown.
+              </p>
+            </li>
+          </ol>
+
+          <div
+            class="mt-10 grid gap-4 rounded-xl border border-line bg-paper p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:p-6"
+          >
+            <div>
+              <h3 class="font-serif text-xl leading-snug text-ink">Mau jalankan sendiri?</h3>
+              <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-soft">
+                Versi CLI ada di repo yang sama dan memakai API key Gemini milikmu sendiri. Cocok
+                kalau kamu sering bekerja di terminal atau ingin menghindari batas demo.
+              </p>
+            </div>
+            <a
+              href="https://github.com/Encruption29/error-translator#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary w-fit"
+            >
+              <span>Baca panduan CLI</span>
+              <span class="sr-only">(membuka tab baru)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              Pertanyaan yang sering muncul.
+            </h2>
+            <p class="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
+              Masih ada yang mengganjal? Buka issue di
+              <a
+                href="https://github.com/Encruption29/error-translator/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block py-1 font-medium text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest"
+                >GitHub<span class="sr-only"> (membuka tab baru)</span></a
+              >.
+            </p>
+          </div>
+
+          <div class="divide-y divide-line border-y border-line">
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Apakah data error saya disimpan?
+                <span class="faq-plus font-mono text-lg leading-none text-forest" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Tidak. Teks hanya dikirim ke Gemini API untuk diproses, lalu hasilnya dikembalikan ke
+                browser. Situs ini tidak punya database atau riwayat permintaan. Karena memakai
+                Gemini API free tier, jangan pernah menempel data pribadi atau rahasia — sensor
+                otomatis membantu, tapi bukan jaminan mutlak.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Kenapa ada batas permintaan?
+                <span class="faq-plus font-mono text-lg leading-none text-forest" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Situs demo memakai kuota gratis Gemini milik proyek, jadi ada batas per jaringan
+                (8 permintaan per menit) dan batas harian. Kalau kena limit, tunggu sebentar atau
+                jalankan versi CLI dengan API key kamu sendiri.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Error apa saja yang bisa diterjemahkan?
+                <span class="faq-plus font-mono text-lg leading-none text-forest" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Hampir semua teks error: traceback Python, log Node.js, output Git, Docker, compiler,
+                build tool, hingga pesan kegagalan dari server. Penjelasannya tersedia dalam Bahasa
+                Indonesia atau Inggris.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Apakah API key terlihat di browser?
+                <span class="faq-plus font-mono text-lg leading-none text-forest" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Tidak. Permintaan dikirim ke endpoint server milik situs ini, dan API key Gemini hanya
+                disimpan sebagai environment variable di server. Browser tidak pernah menerima key
+                tersebut.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Model apa yang dipakai?
+                <span class="faq-plus font-mono text-lg leading-none text-forest" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Mode <span class="font-medium text-ink">Cepat</span> memakai Gemini Flash Lite untuk
+                jawaban kilat, sedangkan mode <span class="font-medium text-ink">Lebih teliti</span>
+                memakai Gemini Flash untuk error yang rumit. Keduanya dari Google Gemini API.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="mx-auto max-w-6xl px-5 pb-10 text-sm text-rust sm:px-8">
+          Aktifkan JavaScript untuk memakai form ini. Versi CLI tersedia di repo GitHub
+          Encruption29/error-translator.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="border-t border-line">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+      >
+        <p class="text-sm text-ink-mute">
+          Dibuat oleh Raihan Andriyas Prama · MIT License ·
+          <a
+            href="https://github.com/Encruption29/error-translator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block py-1 text-ink-soft underline decoration-line underline-offset-2 hover:text-forest"
+            >GitHub<span class="sr-only"> (membuka tab baru)</span></a
+          >
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">err-translate · web + CLI</p>
+      </div>
+    </footer>
+  </body>
+</html>

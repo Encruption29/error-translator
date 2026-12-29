@@ -1,12 +1,90 @@
-# Error Translator (CLI) — `err-translate`
+# Error Translator — `err-translate`
 
 Terjemahkan pesan error yang bikin pusing — dari terminal, log, atau file — jadi
-penjelasan bahasa Indonesia: **apa artinya, kenapa terjadi, dan cara
+penjelasan yang gampang dicerna: **apa artinya, kenapa terjadi, dan cara
 memperbaikinya**.
 
-Status: **v0.1.0** — siap dipakai lokal.
+Dua cara pakai:
 
-## Fitur
+- **Web (coba online):** <https://error-translator-eight.vercel.app> — tempel
+  error, baca hasil, salin atau unduh sebagai Markdown. Gratis, tanpa install.
+- **CLI** — `err-translate` di terminal, dengan API key Gemini milikmu sendiri.
+
+Status: **v0.1.0 CLI + versi web live** (Vite + Tailwind v4 + fungsi serverless
+Vercel). Detail deploy web ada di bagian [Versi web](#versi-web).
+
+## Versi web
+
+Demo produksi: **<https://error-translator-eight.vercel.app>**
+
+Kode web ada di `web/` (frontend) dan `api/translate.py` (serverless function
+Vercel). Permintaan dari browser masuk ke `/api/translate`, dan `GEMINI_API_KEY`
+hanya dibaca di server — tidak pernah dikirim ke browser.
+
+Fitur web:
+
+- Form dengan contoh siap pakai (Python, Node.js, Git, Docker), perintah
+  opsional, bahasa penjelasan (`id`/`en`), dan mode model (Flash Lite / Flash).
+- Validasi inline, status loading, pesan error ramah, salin semua, salin
+  contoh, dan unduh `.md`.
+- Pembersihan yang sama dengan CLI: sensor rahasia, samarkan path home, potong
+  log panjang ke bagian relevan sebelum dikirim ke Gemini.
+- Batas permintaan best-effort per IP (8/menit) dan harian (120/hari) yang
+  disimpan di memori instance serverless. Tidak ada database atau riwayat.
+- CSP ketat, font self-hosted, tanpa CDN, tanpa inline script/style.
+
+### Jalankan lokal
+
+Prasyarat: Python 3.11+ (di mesin ini 3.14), Node.js 20+ (di mesin ini v26,
+ada di `~/node/bin`), dan `.env` berisi `GEMINI_API_KEY` seperti pada bagian
+instalasi CLI.
+
+```bash
+# Build frontend sekali (atau setiap kali kode web berubah)
+export PATH="$HOME/node/bin:$PATH"
+npm --prefix web ci
+npm --prefix web run build
+
+# Jalankan server lokal: static web/dist + API /api/translate
+.venv/bin/python scripts/web_server.py --port 8787
+# buka http://127.0.0.1:8787
+```
+
+Untuk pengembangan UI dengan HMR Vite:
+
+```bash
+# Terminal 1 — backend/API di port 8787
+.venv/bin/python scripts/web_server.py --port 8787
+
+# Terminal 2 — Vite dev server, /api diproxy ke 8787
+export PATH="$HOME/node/bin:$PATH"
+npm --prefix web run dev
+```
+
+### Deploy ke Vercel
+
+Repo sudah menyertakan `vercel.json` (build frontend ke `web/dist`, fungsi
+`api/translate.py`, header keamanan) dan `.vercelignore` (`.env` tidak ikut
+terunggah).
+
+1. Import repo GitHub ini di Vercel, atau jalankan `npx vercel --prod` dari root
+   repo.
+2. Tambahkan environment variable `GEMINI_API_KEY` di Project Settings →
+   Environment Variables (Production; tambahkan Preview bila perlu). Jangan
+   pernah menaruh key di file yang di-commit.
+3. Deploy. Vercel membangun frontend lewat `npm --prefix web ci && npm --prefix
+   web run build` dan memasang dependensi Python dari `requirements.txt` untuk
+   fungsi `api/translate.py`. Setelah mengubah environment variable di Vercel,
+   deploy ulang agar nilai baru dipakai fungsi.
+
+Catatan: `vercel link` membuat `.env.local` (berisi token OIDC Vercel) di mesin
+lokal; file itu sudah di-gitignore dan di-`.vercelignore`.
+
+Endpoint fungsi: `POST /api/translate` dengan body JSON
+`{"error_text": "...", "command": "...", "lang": "id", "model": "..."}`.
+Batasan: teks error maksimal 20.000 karakter, body maksimal 64 KB.
+
+## Fitur CLI
 
 - Input dari **pipa/stdin**, **file** (`--file`), atau teks langsung (`--stack`).
 - Membersihkan kode warna ANSI, menyamarkan path home, dan **menyensor rahasia**
@@ -21,7 +99,7 @@ Status: **v0.1.0** — siap dipakai lokal.
 - Retry otomatis untuk 429/5xx, dengan pesan khusus bila kuota harian habis.
 - Tidak butuh API key untuk `--help` / `--version`.
 
-## Instalasi
+## Instalasi CLI
 
 Prasyarat: Python 3.11+ (di mesin ini 3.14) dan API key Gemini gratis dari
 <https://aistudio.google.com/apikey>.
@@ -45,7 +123,7 @@ chmod 600 .env
 `.env.example` hanya berisi nama variabel tanpa nilai. Key juga bisa diberikan
 lewat environment: `export GEMINI_API_KEY=...` (environment menang atas `.env`).
 
-## Cara pakai
+## Cara pakai CLI
 
 ```bash
 # Pipa langsung dari perintah yang gagal
@@ -137,6 +215,10 @@ Semua contoh di README ini fiktif dan bebas data pribadi.
   mengubah kode.
 - `--file-context` membaca file yang kamu tunjuk dan mengirim potongannya
   (setelah disensor) ke Gemini; jangan pakai untuk file yang sangat rahasia.
+- **Versi web:** `GEMINI_API_KEY` hanya ada di environment server (Vercel) atau
+  `.env` lokal; browser tidak pernah menerimanya. Server menerapkan validasi
+  ukuran, pembersihan ulang, batas per IP/harian, dan tidak mencatat isi error.
+  Tidak ada penyimpanan input pengguna.
 - Detail aturan repo: [`KEAMANAN-GITHUB.md`](KEAMANAN-GITHUB.md).
 
 ### Batas teknis
@@ -157,7 +239,10 @@ pytest
 ```
 
 Unit test memakai respons Gemini tiruan (mock) dan **tidak butuh network/API
-key**. Live smoke test hanya jalan jika diminta eksplisit dan key tersedia:
+key**. Itu mencakup test CLI, pembersih, serta backend web
+(`tests/test_web.py`: validasi, sensor ulang, rate limit, pemetaan error, dan
+adapter HTTP). Live smoke test hanya jalan jika diminta eksplisit dan key
+tersedia:
 
 ```bash
 RUN_LIVE_TESTS=1 pytest tests/test_live.py
@@ -173,14 +258,26 @@ error-translator/
 ├── ROADMAP.md
 ├── requirements.txt
 ├── pyproject.toml
+├── vercel.json
+├── .vercelignore
 ├── .env.example
+├── api/
+│   └── translate.py  # serverless function Vercel (POST /api/translate)
+├── scripts/
+│   └── web_server.py # server lokal: web/dist + API
 ├── src/err_translate/
 │   ├── cli.py        # argumen, input, alur utama
 │   ├── clean.py      # ANSI, path, sensor rahasia, potong log
 │   ├── context.py    # potongan file sumber opsional
 │   ├── gemini.py     # klien, retry, pemetaan error
 │   ├── prompts.py    # prompt + skema Explanation
-│   └── render.py     # parser JSON + output teks/JSON
+│   ├── render.py     # parser JSON + output teks/JSON
+│   └── web.py        # validasi web, rate limit, handler HTTP
+├── web/
+│   ├── index.html    # antarmuka web
+│   ├── vite.config.js
+│   ├── public/favicon.svg
+│   └── src/{main.js,style.css}
 └── tests/
 ```
 
@@ -193,6 +290,10 @@ error-translator/
   <https://aistudio.google.com/rate-limit>. Reset kuota harian sekitar 15:00 WIB.
 - Jika kuota harian habis, alat memberi pesan jelas dan tidak membuang sisa
   percobaan.
+- Di versi web, pengunjung memakai kuota demo milik proyek (bukan key pribadi
+  masing-masing), jadi ada batas per IP dan batas harian. Limit ini best-effort
+  karena disimpan per instance serverless; untuk pemakaian intensif, jalankan
+  CLI dengan API key sendiri.
 
 ## Lisensi
 

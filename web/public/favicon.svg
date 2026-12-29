@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Error Translator">
+  <rect width="64" height="64" rx="14" fill="#1c1a15"/>
+  <path d="M32 13v26" stroke="#f3eee2" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="32" cy="49" r="4" fill="#8fc7a8"/>
+  <rect x="12" y="58" width="40" height="3" rx="1.5" fill="#1f5a3d"/>
+</svg>

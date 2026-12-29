@@ -2,6 +2,8 @@
 .env.*
 !.env.example
 .venv/
+node_modules/
+.vercel/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -12,3 +14,5 @@ out/
 *.log
 history.json
 .DS_Store
+.vercel
+.env*
