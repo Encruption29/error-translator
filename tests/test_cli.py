@@ -315,12 +315,14 @@ def test_load_env_reads_cwd_and_project_root(
     (cwd / ".env").write_text("GEMINI_API_KEY=from-cwd\n", encoding="utf-8")
     monkeypatch.setattr(cli, "PROJECT_ROOT", project)
     monkeypatch.chdir(cwd)
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    # Ganti objek environ sementara agar load_dotenv tidak meninggalkan
+    # variabel palsu di environment test berikutnya.
+    monkeypatch.setattr(cli.os, "environ", {})
 
     _ORIGINAL_LOAD_ENV()
     assert cli.os.environ["GEMINI_API_KEY"] == "from-cwd"
 
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.setenv("GEMINI_API_KEY", "from-shell")
+    cli.os.environ.clear()
+    cli.os.environ["GEMINI_API_KEY"] = "from-shell"
     _ORIGINAL_LOAD_ENV()
     assert cli.os.environ["GEMINI_API_KEY"] == "from-shell"

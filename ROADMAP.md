@@ -5,9 +5,8 @@ rahasia, memotong log ke bagian relevan, dan menghasilkan penjelasan +
 perbaikan dalam bahasa Indonesia.
 
 Status: **v0.1.0 selesai** — semua fase di bawah sudah diimplementasikan dan
-diuji dengan mock. Live smoke test belum dijalankan di mesin ini karena API key
-belum diisi; jalankan `RUN_LIVE_TESTS=1 pytest tests/test_live.py` setelah key
-tersedia.
+diuji dengan mock. Live smoke test juga sudah lulus memakai API key lokal
+(29 Des 2026).
 
 ## Non-goal (untuk versi awal)
 
@@ -31,8 +30,8 @@ tersedia.
 - [x] `--lang` default `id`.
 
 **Selesai kalau:** `echo "TypeError: undefined is not a function" | err-translate`
-menghasilkan penjelasan masuk akal. *(Diverifikasi dengan respons Gemini tiruan;
-smoke test live menunggu API key.)*
+menghasilkan penjelasan masuk akal. *(Diverifikasi dengan respons Gemini tiruan
+dan live smoke test.)*
 
 ## Fase 2 — Pembersih & ketahanan
 
@@ -61,7 +60,7 @@ ke API, dan hasilnya tetap tepat.
 - [x] `--version`.
 
 **Selesai kalau:** dipakai nyata untuk error Node/Python/build berulang lancar.
-*(Belum diuji live karena API key belum diisi.)*
+*(Fitur sudah diuji; live smoke test dengan error sintetis lulus.)*
 
 ## Fase 5 — Uji & rilis
 
@@ -71,7 +70,8 @@ ke API, dan hasilnya tetap tepat.
 - [x] README final + contoh output; tag `v0.1.0`.
 
 **Selesai kalau:** `pytest` hijau dan tidak ada rahasia yang lolos dari sensor
-pada set contoh. *(85 passed, 1 skipped — live test.)*
+pada set contoh. *(85 passed + 1 live test lulus dengan `RUN_LIVE_TESTS=1`;
+tanpa flag itu live test di-skip.)*
 
 ## Push-ready ke GitHub (wajib sebelum push)
 
