@@ -194,4 +194,8 @@ error-translator/
 - Jika kuota harian habis, alat memberi pesan jelas dan tidak membuang sisa
   percobaan.
 
+## Lisensi
+
+Dirilis di bawah [MIT License](LICENSE) © 2026 Raihan Andriyas Prama.
+
 Lihat [`ROADMAP.md`](ROADMAP.md) untuk rencana dan status fase.

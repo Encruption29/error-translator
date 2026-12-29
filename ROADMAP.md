@@ -81,5 +81,4 @@ tanpa flag itu live test di-skip.)*
 - [x] Unit test lulus tanpa network; live test di-skip kecuali `RUN_LIVE_TESTS=1`.
 - [x] Jalankan checklist di `KEAMANAN-GITHUB.md` (scan API key & riwayat).
 
-Catatan: `LICENSE` belum ditambahkan — pilih lisensi dulu sebelum repo
-dipublikasikan (usulan: MIT).
+- [x] Lisensi MIT ditambahkan (`LICENSE`, © 2026 Raihan Andriyas Prama).
